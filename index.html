@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warung Sari — The Agentified Family Shop</title>
+<meta name="description" content="An AI agent runs an Indonesian family shop end-to-end: stock, cart, orders, and negotiating delivery with a partner courier agent. No API key needed.">
+<meta property="og:title" content="Warung Sari — The Agentified Family Shop">
+<meta property="og:description" content="An on-device agent runs a Magelang family shop: English + Bahasa stock answers, budget bundles, consent-gated agent-to-agent courier negotiation. No API key, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header>
+  <div class="brand"><span class="logo">🏪</span><div><h1>Warung Sari</h1><p>The agentified family shop · Magelang, Indonesia · demo data</p></div></div>
+  <div class="stats" id="stats"></div>
+</header>
+<main>
+  <section class="panel catalog">
+    <div class="panel-head"><h2>🛒 Catalog <span id="catCount"></span></h2>
+      <input id="search" type="search" placeholder="Search products… (coffee, rice, gas)"></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <aside>
+    <section class="panel agent">
+      <div class="panel-head"><h2>🤖 Shop Agent</h2><span class="badge">on-device · no key</span></div>
+      <div class="chat" id="chat"></div>
+      <div class="quick" id="quick"></div>
+      <form id="chatForm"><input id="chatInput" autocomplete="off" placeholder='Ask the agent… "add 2 noodles" / "deliver 6 km"'><button>Send</button></form>
+    </section>
+    <section class="panel order">
+      <div class="panel-head"><h2>🧾 Order</h2><button class="ghost" id="reset">Reset demo</button></div>
+      <div id="cartLines"></div>
+      <div class="row"><label>Distance (km)</label><input id="distance" type="number" min="0" max="10" step="0.5" value="0"><span id="feeNote"></span></div>
+      <div class="row"><label>Your name</label><input id="buyer" placeholder="Your name"></div>
+      <div class="totals" id="totals"></div>
+      <button class="cta" id="checkout">Checkout — cash on pickup/delivery</button>
+      <div id="orderDone"></div>
+    </section>
+    <section class="panel owner">
+      <div class="panel-head"><h2>📊 Owner brief</h2><button class="ghost" id="briefBtn">Generate</button></div>
+      <div id="brief">The agent watches stock &amp; sales so the family doesn't have to. Press Generate.</div>
+    </section>
+  </aside>
+</main>
+<section class="panel logpanel"><div class="panel-head"><h2>🔁 Agent-to-agent log</h2><span class="badge">Shop Agent ⇄ Courier Agent</span></div>
+<div id="agentLog"><p class="muted">Ask the agent to deliver beyond 3 km (e.g. “deliver 6 km” or “antar 6 km”) and watch the two agents negotiate here. Only distance + item count are shared with the courier — never names or addresses.</p></div></section>
+<footer>Built for Arbiter Hacks V1 (General Track). Prices in USD (demo rate Rp 16,000 = $1), Rupiah shown second. Cash only, demo orders, fictional shop modelled on a real Magelang family warung. Open 06:00–21:00 WIB.</footer>
+<script type="module" src="js/app.js"></script>
+</body></html>
